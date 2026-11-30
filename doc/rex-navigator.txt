@@ -1,0 +1,50 @@
+*rex-navigator.txt* Seamless navigation between Vim splits and Rex panes
+
+==============================================================================
+CONTENTS                                               *rex-navigator-contents*
+
+  1. Intro ............................ |rex-navigator-intro|
+  2. Commands ......................... |rex-navigator-commands|
+  3. Configuration .................... |rex-navigator-configuration|
+
+==============================================================================
+INTRO                                                     *rex-navigator-intro*
+
+Move between Vim splits and Rex panes with <C-h>, <C-j>, <C-k> and <C-l>.
+When there is no Vim split in that direction, the plugin runs
+`rex focus <direction>` to move to the neighbouring Rex pane. The Rex half
+(rex/vim-rex-navigator.lua) must be loaded in Rex's init.lua so that Rex
+passes these keys on to Vim. See README.md.
+
+Outside Rex ($REX_BLOCK is empty) the mappings only move between Vim splits.
+
+==============================================================================
+COMMANDS                                               *rex-navigator-commands*
+
+*:RexNavigateLeft*   Move left a Vim split, or to the Rex pane on the left.
+*:RexNavigateDown*   Move down a Vim split, or to the Rex pane below.
+*:RexNavigateUp*     Move up a Vim split, or to the Rex pane above.
+*:RexNavigateRight*  Move right a Vim split, or to the Rex pane on the right.
+*:RexNavigatorProcessList*
+                     Show the processes Rex reports for this pane.
+
+==============================================================================
+CONFIGURATION                                     *rex-navigator-configuration*
+
+*g:rex_navigator_no_mappings*
+  Set to 1 to define no mappings, and map the commands yourself.
+
+*g:rex_navigator_save_on_switch*
+  1: |:update| before moving to Rex. 2: |:wall| before moving to Rex.
+
+*g:rex_navigator_no_wrap*
+  Set to 1 to stop at the edge of the Rex layout instead of wrapping. Set
+  wrap = false in the Rex setup too.
+
+*g:rex_navigator_executable*
+  The rex command to run. Default: 'rex'.
+
+*g:rex_navigator_disable_netrw_workaround*
+  Set to 1 to leave netrw's <C-l> mapping alone.
+
+ vim:tw=78:ts=8:ft=help:norl:
